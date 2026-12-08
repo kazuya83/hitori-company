@@ -1,0 +1,84 @@
+Hitori Company (ひとりカンパニー) Source Code License
+
+Copyright (c) 2026 kazuya83. All rights reserved.
+
+This license lets you read the source code and build it for your own use.
+It is NOT an OSI-approved license. It does not allow you to distribute
+modified versions, redistribute the code or builds, or sell them.
+
+[English]
+
+1. What you may do
+   a. View and read the source code in this repository.
+   b. Download (clone) it to your own computer to read it.
+   c. Build the source code on your own computer and use the resulting
+      app yourself, for personal or work purposes, free of charge.
+
+2. What you may NOT do
+   a. Distribute a modified version of the source code or of an app built
+      from it.
+   b. Redistribute the source code or an app built from it (including
+      re-uploading it elsewhere), whether modified or not, except as
+      described in section 3.
+   c. Sell the source code or an app built from it, or provide either
+      for a fee.
+
+3. GitHub forks
+   If this repository is public on GitHub, GitHub's Terms of Service allow
+   other GitHub users to view it and to fork it within GitHub. This license
+   does not restrict that. A fork does not give any other rights: the
+   conditions in section 2 also apply to forks.
+
+4. The distributed app (.dmg)
+   The app distributed at https://github.com/kazuya83/hitori-company-releases
+   is covered by the LICENSE in that repository, not by this license.
+
+5. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE
+   EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY
+   DAMAGE ARISING FROM ITS USE.
+
+6. All rights not expressly granted in this license are reserved by the
+   copyright holder.
+
+[日本語訳]
+
+ひとりカンパニー（Hitori Company）ソースコードの利用条件
+
+この条件では、ソースコードを読むことと、自分で使うためにビルドすることが
+できます。OSI 承認のライセンスではありません。改変した版の配布、再配布、
+販売はできません。
+
+1. してよいこと
+   a. このリポジトリのソースコードを見る・読むこと。
+   b. 読むために、自分のパソコンにダウンロード（clone）すること。
+   c. 自分のパソコンでソースコードをビルドし、できたアプリを自分で使うこと
+      （個人でも仕事でも、無料で使えます）。
+
+2. してはいけないこと
+   a. ソースコード、またはそれからビルドしたアプリを改変した版を配ること。
+   b. ソースコード、またはそれからビルドしたアプリを再配布すること
+      （ほかの場所への再アップロードを含みます。改変していなくても同じです）。
+      ただし 3 に書いたことは除きます。
+   c. ソースコード、またはそれからビルドしたアプリを販売すること・
+      有償で提供すること。
+
+3. GitHub のフォーク
+   このリポジトリを GitHub で公開しているあいだは、GitHub の利用規約により、
+   ほかの GitHub の利用者が GitHub の中でこのリポジトリを見ることと、
+   フォークすることができます。この条件はそれを制限しません。
+   フォークしても、それ以外の権利は増えません。2 の条件はフォークにも
+   当てはまります。
+
+4. 配っているアプリ（.dmg）
+   https://github.com/kazuya83/hitori-company-releases で配っているアプリには、
+   この条件ではなく、そのリポジトリの LICENSE が当てはまります。
+
+5. 保証なし
+   このソフトウェアは「現状のまま」提供し、どんな保証もしません。使ったことで
+   起きた損害について、著作権者は法律で許される範囲で責任を負いません。
+
+6. この条件に書かれていない権利は、すべて著作権者に残ります。
+
+英語の本文と日本語訳で意味が食い違うときは、英語の本文を優先します。
+If the English text and the Japanese translation differ, the English text prevails.
