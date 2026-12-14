@@ -3,12 +3,14 @@
 # ひとりカンパニー（Hitori Company）
 
 AI エージェント（Claude Code・Codex CLI・Gemini CLI・Cursor CLI）を「社員」として採用し、仕事を割り当てて、働きぶり・ログ・使用量を管理するデスクトップアプリのソースコードです。
-Tauri v2 + React + TypeScript で作っています。**Mac 専用（v0.1.0）** です。
+Tauri v2 + React + TypeScript で作っています。**Mac と Windows** で使えます（Windows は v0.1.1 から）。
 
 - 配布のページ（アプリのダウンロードはこちら）: https://kazuya83.github.io/hitori-company-releases/
 - 問い合わせ先: 作者の X（[https://x.com/himatsukuri_kob](https://x.com/himatsukuri_kob)）
 
-## このソースと v0.1.0 の .dmg
+## このソースと配っているアプリ
+
+- 配布のページで配っている v0.1.1 の .dmg（Mac）と .exe（Windows）は、このリポジトリの v0.1.1 のソースから作りました。Windows 版は GitHub Actions（`.github/workflows/windows.yml`）でビルドしています。
 
 - 配布のページで配っている v0.1.0 の .dmg は、このリポジトリと同じ中身のソース（もとのコミット `2a25e97`）から作りました。
 - このリポジトリとそのコミットとで違うのは、`README.md`・`README.ja.md`・`LICENSE`・`src-tauri/._target`（macOS が作る不要なファイル。このリポジトリには入れていません）・`.gitignore`（`._*` を足しました）だけです。
@@ -16,11 +18,11 @@ Tauri v2 + React + TypeScript で作っています。**Mac 専用（v0.1.0）**
 ## 使ってよい範囲（LICENSE）
 
 ソースコードを見ること、自分のパソコンでビルドして自分で使うことはできます。改変した版の配布・再配布・販売はできません。くわしくは [LICENSE](LICENSE) をご覧ください。
-配っているアプリ（.dmg）の条件は、[配布のリポジトリの LICENSE](https://github.com/kazuya83/hitori-company-releases) です。
+配っているアプリ（.dmg・.exe）の条件は、[配布のリポジトリの LICENSE](https://github.com/kazuya83/hitori-company-releases) です。
 
-## v0.1.0 に残っている古い名前
+## 残っている古い名前
 
-アプリの名前は「ひとりカンパニー」ですが、v0.1.0 のソースとアプリの中には、前の名前「Agent Office」が残っています。v0.1.1 で直す予定です。
+アプリの名前は「ひとりカンパニー」ですが、v0.1.1 のソースとアプリの中には、まだ前の名前「Agent Office」が残っています。次の版で直す予定です。
 
 - アプリの中の一部の文（起動できなかったときの文・プルリクエストの本文など）とソースのコメント
 - 実行ファイルの名前: `agent-office`
@@ -79,12 +81,13 @@ Tauri v2 + React + TypeScript で作っています。**Mac 専用（v0.1.0）**
 - 各 CLI の出力（JSON の行）を共通の形に読み替えて、ログ・オフィスの吹き出し・集計に使います。出力は実行ごとのログファイルにも残します
 - 画面からは途中で許可を出せないため、権限は社員ごとに「ファイルの編集は自動で許可」などを選びます。社員を作るときに最初から入る権限は、「設定」→「社員を作るときの権限」で決められます（人事の候補・自動の採用も同じ）
 - データはこのパソコンの中だけに保存します（場所は「設定」画面に出ます）
-  - `~/Library/Application Support/io.github.kazuya83.hitoricompany/`
+  - Mac: `~/Library/Application Support/io.github.kazuya83.hitoricompany/`
+  - Windows: `%APPDATA%\io.github.kazuya83.hitoricompany\`
   - `state.json`（社員・タスク・実行の履歴・設定）と `logs/<実行ID>.jsonl`（ログ）
 
 ## 自分のパソコンでビルドする
 
-必要なもの: Mac、Node.js 20 以上、Rust（stable）、[Tauri の前提ソフト](https://v2.tauri.app/start/prerequisites/)
+必要なもの: Mac か Windows、Node.js 20 以上、Rust（stable）、[Tauri の前提ソフト](https://v2.tauri.app/start/prerequisites/)
 
 ```sh
 npm install
@@ -97,7 +100,7 @@ cd src-tauri && cargo test -- --ignored live_cursor     # 実際に cursor-agent
 ```
 
 ```sh
-npm run tauri build    # .app / .dmg を作ります
+npm run tauri build    # Mac: .app / .dmg、Windows: セットアップの .exe など（それぞれの OS の上で）
 ```
 
 - ビルドしたアプリは、ご自身で使うためのものです。配ることはできません（[LICENSE](LICENSE)）

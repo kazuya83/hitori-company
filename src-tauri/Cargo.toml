@@ -1,6 +1,6 @@
 [package]
 name = "agent-office"
-version = "0.1.0"
+version = "0.1.1"
 description = "AI エージェント社員（Claude Code）の管理・運用アプリ"
 edition = "2021"
 

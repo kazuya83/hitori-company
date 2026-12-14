@@ -3,14 +3,16 @@ English | [日本語](README.ja.md)
 # Hitori Company (ひとりカンパニー)
 
 This is the source code of Hitori Company, a desktop app that lets you hire AI agents (Claude Code, Codex CLI, Gemini CLI, and Cursor CLI) as "employees", assign them work, and keep track of what they do, their logs, and their usage.
-It is built with Tauri v2, React, and TypeScript. **Mac only (v0.1.0).**
+It is built with Tauri v2, React, and TypeScript. It runs on **Mac and Windows** (Windows from v0.1.1).
 
 - Website (download the app here): https://kazuya83.github.io/hitori-company-releases/
 - Contact: the author on X ([https://x.com/himatsukuri_kob](https://x.com/himatsukuri_kob))
 
 The app's screens and messages are in Japanese.
 
-## This source and the v0.1.0 .dmg
+## This source and the distributed app
+
+- The v0.1.1 .dmg (Mac) and .exe (Windows) distributed on the website were built from the v0.1.1 source in this repository. The Windows version is built with GitHub Actions (`.github/workflows/windows.yml`).
 
 - The v0.1.0 .dmg distributed on the website was built from the same source as this repository (original commit `2a25e97`).
 - The only differences between this repository and that commit are `README.md`, `README.ja.md`, `LICENSE`, `src-tauri/._target` (an unneeded file created by macOS; not included here), and `.gitignore` (`._*` added).
@@ -20,9 +22,9 @@ The app's screens and messages are in Japanese.
 You may view the source code, and build it on your own computer for your own use. You may not distribute modified versions, redistribute it, or sell it. See [LICENSE](LICENSE) for details.
 The distributed app (.dmg) is covered by the [LICENSE in the distribution repository](https://github.com/kazuya83/hitori-company-releases).
 
-## Old name left in v0.1.0
+## Old name still left
 
-The app is named Hitori Company, but in v0.1.0 its previous name, "Agent Office", still appears in the source and inside the app. We plan to fix this in v0.1.1.
+The app is named Hitori Company, but in v0.1.1 its previous name, "Agent Office", still appears in the source and inside the app. We plan to fix this in a future version.
 
 - Some text inside the app (such as the message shown when the app fails to start and the pull request body) and comments in the source
 - The executable name: `agent-office`
@@ -81,12 +83,13 @@ You can use four AI agents: Claude Code, Codex CLI, Gemini CLI, and Cursor CLI. 
 - The output of each CLI (JSON lines) is converted to a common format and used for logs, office speech bubbles, and usage totals. The output is also saved to a log file for each run.
 - Because permissions cannot be granted from the screen while a run is in progress, you choose permissions per employee (such as "allow file edits automatically"). The default permissions for new employees are set under Settings (this also applies to HR's candidates and automatic hiring).
 - Data is stored only on this Mac (the location is shown in Settings):
-  - `~/Library/Application Support/io.github.kazuya83.hitoricompany/`
+  - Mac: `~/Library/Application Support/io.github.kazuya83.hitoricompany/`
+  - Windows: `%APPDATA%\io.github.kazuya83.hitoricompany\`
   - `state.json` (employees, tasks, run history, settings) and `logs/<run ID>.jsonl` (logs)
 
-## Building on your own Mac
+## Building on your own computer
 
-Requirements: a Mac, Node.js 20 or later, Rust (stable), and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
+Requirements: a Mac or Windows PC, Node.js 20 or later, Rust (stable), and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
 
 ```sh
 npm install
@@ -99,7 +102,7 @@ cd src-tauri && cargo test -- --ignored live_cursor     # actually run cursor-ag
 ```
 
 ```sh
-npm run tauri build    # builds the .app / .dmg
+npm run tauri build    # Mac: .app / .dmg, Windows: setup .exe and more (build on each OS)
 ```
 
 - An app you build is for your own use. You may not distribute it (see [LICENSE](LICENSE)).
